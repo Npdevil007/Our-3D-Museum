@@ -13,7 +13,16 @@ else {
   museum.photos?.forEach(photo => {
     const figure=document.createElement('figure');
     const img=document.createElement('img'); img.src=photo.data; img.alt=photo.name || 'Museum photograph'; loading='lazy';
-    const caption=document.createElement('figcaption'); caption.textContent=photo.name || '';
+    const caption=document.createElement('figcaption'); caption.title = photo.name || '';
+    caption.textContent = compactFilename(caption.title);
     figure.append(img,caption); gallery.append(figure);
   });
+}
+
+
+function compactFilename(filename) {
+  const letters = Array.from(filename);
+  return letters.length > 32
+    ? letters.slice(0, 12).join('') + '…' + letters.slice(-19).join('')
+    : filename;
 }

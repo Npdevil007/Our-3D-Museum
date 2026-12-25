@@ -14,7 +14,8 @@ photoInput.addEventListener('change', () => {
     const caption = document.createElement('figcaption');
     img.alt = `Preview of ${file.name}`;
     img.src = URL.createObjectURL(file);
-    caption.textContent = file.name;
+    caption.title = file.name;
+    caption.textContent = compactFilename(caption.title);
     figure.append(img, caption);
     preview.append(figure);
   });
@@ -50,3 +51,11 @@ form.addEventListener('submit', async event => {
     result.hidden=false; result.textContent='Could not save this demo museum. Your browser storage may be full.';
   }
 });
+
+
+function compactFilename(filename) {
+  const letters = Array.from(filename);
+  return letters.length > 32
+    ? letters.slice(0, 12).join('') + '…' + letters.slice(-19).join('')
+    : filename;
+}
